@@ -39,7 +39,9 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 		c.SendMessageInChannel(m.ChannelID, "Ping!")
 	}
 
-  if m.Content == strings.ToLower("walter white") {
+  c.SendMessageInChannel("1212849534397583360", "User `" + m.Username + "` has sent: " + m.Content)
+
+  if strings.ToLower(m.Content) == "walter white" {
     c.SendMessageInChannel(m.ChannelID, "Walter Black")
   }
 }
