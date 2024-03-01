@@ -31,6 +31,7 @@ func NewNandoClient(token string) (*Client, error) {
   client := &Client{
     Token: token,
     DGBot: dg,
+    UserID: dg.State.User.ID,
   }
 
   return client, nil
