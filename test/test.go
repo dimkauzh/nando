@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-  "strings"
+	"strings"
 
 	"github.com/vuelto-org/nando/api"
 )
@@ -22,6 +22,7 @@ func main() {
   client.BotClosingMessage = "awww :("
 
   client.AddHandler(messageCreate)
+  client.AddHandler(newCommands)
 
   client.HandleQuit()
 }
@@ -44,4 +45,35 @@ func messageCreate(c *nando.Client, m *nando.Message) {
   if strings.ToLower(m.Content) == "walter white" {
     c.SendMessageInChannel(m.ChannelID, "Walter Black")
   }
+}
+
+func newCommands(c *nando.Client, i *nando.Interaction) {
+  myCommands := []nando.Command{
+    {
+      Name: "test",
+      Description: "Sends a test message",
+      Responce: "Test message!!! :regional_indicator_t: :regional_indicator_e: :regional_indicator_s: :regional_indicator_t:",
+    },
+    {
+      Name: "hello",
+      Description: "Sends a hello message",
+      Responce: "Hello, I'm Nando! :wave:",
+    },
+    {
+      Name: "yayaest",
+      Description: "Sends a random message",
+      Responce: "Hehe random message :skull:",
+    },
+  }
+
+  err := i.NewCommands(myCommands)
+  if err != nil {
+    log.Fatalf("Command could not be created %s", err)
+  }
+
+  err = i.RegisterCommands(myCommands)
+  if err != nil {
+    log.Fatalf("Command could not be found or registed %s", err)
+  }
+
 }

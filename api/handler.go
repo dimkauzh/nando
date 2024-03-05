@@ -10,17 +10,32 @@ func (client *Client) AddHandler(YourFunc any) {
 
   if funcArg.TypeArgument(1) == trita.YourType((*Message)(nil)) {
     client.DGBot.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
-      msg := &Message{}
-
-      msg.AuthorID = m.Author.ID
-      msg.Content = m.Content
-      msg.ChannelID = m.ChannelID
-      msg.Username = m.Author.Username
-      msg.Email = m.Author.Email
+      msg := &Message{
+        AuthorID: m.Author.ID,
+        Content: m.Content,
+        ChannelID: m.ChannelID,
+        Username: m.Author.Username,
+        Email: m.Author.Email,
+      }
 
       client.UserID = s.State.User.ID
 
       funcArg.Call(client, msg)
+    })
+
+  } else if funcArg.TypeArgument(1) == trita.YourType((*Interaction)(nil)) {
+    client.DGBot.AddHandler(func(s *discordgo.Session, i *discordgo.InteractionCreate) {
+      inter := &Interaction{
+        GuildID: i.GuildID,
+        Client: client,
+
+        DGInteractionCreate: i,
+      }
+
+      client.UserID = s.State.User.ID
+
+
+      funcArg.Call(client, inter)
     })
   }
 }

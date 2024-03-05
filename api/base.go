@@ -31,14 +31,13 @@ func NewNandoClient(token string) (*Client, error) {
   client := &Client{
     Token: token,
     DGBot: dg,
-    UserID: dg.State.User.ID,
   }
 
   return client, nil
 }
 
 func (client *Client) HandleQuit() {
-	client.DGBot.Identify.Intents = discordgo.IntentsGuildMessages
+	client.DGBot.Identify.Intents = discordgo.IntentsAll
 
   err := client.DGBot.Open()
 	if err != nil {

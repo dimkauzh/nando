@@ -1,3 +1,6 @@
+package nando
+
+
 type EmbedAuthor struct {
   Author string // author name
   AuthorURl string // url for field if needed
