@@ -44,26 +44,54 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 }
 
 func newCommands(c *nando.Client, i *nando.Interaction) {
-	myCommands := nando.Command{
-		Name:        "testing",
-		Description: "A message to test if arguments are working",
-		Responce:    "Hell no",
-		Arguments: []nando.Argument{
-			{
-				Name:        "arg1",
-				Description: "First agument",
-				ReturnType:  nando.TypeInt,
-				Required:    true,
+	myCommands := []nando.Command{
+		{
+			Name:        "waaaaa",
+			Description: "Arguments go waaaaaaaaa",
+			Responce:    "Hell waaaa",
+			Arguments: []nando.Argument{
+				{
+					Name:        "arguments",
+					Description: "First agument",
+					ReturnType:  nando.TypeString,
+					Required:    true,
+				},
+			},
+		},
+		{
+			Name:        "weeeeeee",
+			Description: "Arguments go weeeeeee",
+			Responce:    "Hell weeee",
+			Arguments: []nando.Argument{
+				{
+					Name:        "arguments",
+					Description: "First agument",
+					ReturnType:  nando.TypeString,
+					Required:    true,
+				},
+			},
+		},
+		{
+			Name:        "wooooo",
+			Description: "Arguments go wooooooo",
+			Responce:    "Hell wooooo",
+			Arguments: []nando.Argument{
+				{
+					Name:        "arguments",
+					Description: "First agument",
+					ReturnType:  nando.TypeString,
+					Required:    true,
+				},
 			},
 		},
 	}
 
-	err := i.NewCommand(myCommands)
+	err := i.NewCommands(myCommands)
 	if err != nil {
 		log.Fatalf("Command could not be created %s", err)
 	}
 
-	err = i.RegisterCommand(myCommands)
+	err = i.RegisterCommands(myCommands)
 	if err != nil {
 		log.Fatalf("Command could not be found or registed %s", err)
 	}

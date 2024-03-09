@@ -39,10 +39,13 @@ func (interaction *Interaction) NewCommand(Command Command) error {
 		Description: Command.Description,
 		Options:     options,
 	}
-	_, err := interaction.Session.ApplicationCommandCreate("1211754408107319347", "1079612082636472420", &commands)
-	if err != nil {
-		return err
-	}
+	go func() error {
+		_, err := interaction.Session.ApplicationCommandCreate(interaction.Client.UserID, interaction.GuildID, &commands)
+		if err != nil {
+			return err
+		}
+		return nil
+	}()
 	return nil
 
 }
