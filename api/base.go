@@ -1,62 +1,59 @@
 package nando
 
 import (
-  "fmt"
-  "log"
+	"fmt"
+	"log"
 
-  "os"
-  "os/signal"
-  "syscall"
+	"os"
+	"os/signal"
+	"syscall"
 
-  "github.com/bwmarrin/discordgo"
+	"github.com/bwmarrin/discordgo"
 )
 
 type Client struct {
-  Token string
-  DGBot *discordgo.Session
+	Token string
+	DGBot *discordgo.Session
 
-  UserID string
+	UserID string
 
-  BotRunningMessage string
-  BotClosingMessage string
+	BotRunningMessage string
+	BotClosingMessage string
 }
 
-
 func NewNandoClient(token string) (*Client, error) {
-  dg, err := discordgo.New("Bot " + token)
-  if err != nil {
-    return nil, err
-  }
+	dg, err := discordgo.New("Bot " + token)
+	if err != nil {
+		return nil, err
+	}
 
-  client := &Client{
-    Token: token,
-    DGBot: dg,
-  }
+	client := &Client{
+		Token: token,
+		DGBot: dg,
+	}
 
-  return client, nil
+	return client, nil
 }
 
 func (client *Client) HandleQuit() {
 	client.DGBot.Identify.Intents = discordgo.IntentsAll
 
-  err := client.DGBot.Open()
+	err := client.DGBot.Open()
 	if err != nil {
 		log.Fatalf("Error opening connection to Discord %s", err)
 	}
 
-  if client.BotRunningMessage != "" {
-    fmt.Println(client.BotRunningMessage)
-  }
+	if client.BotRunningMessage != "" {
+		fmt.Println(client.BotRunningMessage)
+	}
 
 	sc := make(chan os.Signal, 1)
 	signal.Notify(sc, syscall.SIGINT, syscall.SIGTERM, os.Interrupt)
 	<-sc
 
-  if client.BotClosingMessage != "" {
-    fmt.Println("\n" + client.BotClosingMessage)
-  }
-  
-  client.DGBot.Close()
+	if client.BotClosingMessage != "" {
+		fmt.Println("\n" + client.BotClosingMessage)
+	}
+
+	client.DGBot.Close()
 }
-
-

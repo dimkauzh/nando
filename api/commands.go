@@ -5,61 +5,88 @@ import (
 )
 
 type Command struct {
-  Name string
-  Description string
-  Responce any
+	Name        string
+	Description string
+	Responce    any
+	Arguments   []Argument
 }
 
 func (interaction *Interaction) NewCommands(Commands []Command) error {
-  for _, cmd := range Commands {
-    err := interaction.NewCommand(cmd)
-    if err != nil {
-      return err
-    }
-  }
-  return nil
+	for _, cmd := range Commands {
+		err := interaction.NewCommand(cmd)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
-
 func (interaction *Interaction) NewCommand(Command Command) error {
-  commands := discordgo.ApplicationCommand{
-        Name:        Command.Name,
-        Description: Command.Description,
-        Type:        discordgo.ChatApplicationCommand,
-  }
+	var options []*discordgo.ApplicationCommandOption
 
-  _, err := interaction.Client.DGBot.ApplicationCommandCreate(interaction.Client.UserID, interaction.GuildID, &commands)
-  if err != nil {
-    return err
-  }
+	for _, args := range Command.Arguments {
+		option := discordgo.ApplicationCommandOption{
+			Type:        args.ReturnType.Discord,
+			Name:        args.Name,
+			Description: args.Description,
+			Required:    args.Required,
+		}
 
-  return nil
+		options = append(options, &option)
+	}
+	commands := discordgo.ApplicationCommand{
+		Name:        Command.Name,
+		Type:        discordgo.ChatApplicationCommand,
+		Description: Command.Description,
+		Options:     options,
+	}
+	_, err := interaction.Session.ApplicationCommandCreate("1211754408107319347", "1079612082636472420", &commands)
+	if err != nil {
+		return err
+	}
+	return nil
+
 }
 
 func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
-  name := CommandStruct.Name
-  responce := CommandStruct.Responce.(string)
+	name := CommandStruct.Name
+	responce := CommandStruct.Responce.(string)
 
-  if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
-    err := interaction.Client.DGBot.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
-      Type: discordgo.InteractionResponseChannelMessageWithSource,
-      Data: &discordgo.InteractionResponseData{
-          Content: responce,
-        },
-      })
-    if err != nil {
-      return err
-    }
-    }
-  return nil
+	if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
+		err := interaction.Session.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
+			Type: discordgo.InteractionResponseChannelMessageWithSource,
+			Data: &discordgo.InteractionResponseData{
+				Content: responce,
+			},
+		})
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (interaction *Interaction) RegisterCommands(CommandStruct []Command) error {
-  for _, cmd := range CommandStruct {
-    err := interaction.RegisterCommand(cmd)
+	for _, cmd := range CommandStruct {
+		err := interaction.RegisterCommand(cmd)
 
-    if err != nil {
-      return err
-    }
-  }
-  return nil
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (interaction *Interaction) ReceiveCommandArgs(YourCommand Command) any {
+	var returnValue any
+	if interaction.DGInteractionCreate.ApplicationCommandData().Name == YourCommand.Name {
+		for _, option := range interaction.DGInteractionCreate.ApplicationCommandData().Options {
+			switch option.Type {
+			case discordgo.ApplicationCommandOptionString:
+				returnValue = option.StringValue()
+			case discordgo.ApplicationCommandOptionInteger:
+				returnValue = option.IntValue()
+			}
+		}
+	}
+	return returnValue
 }
