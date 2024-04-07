@@ -8,12 +8,12 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Goscord/goscord/goscord/gateway"
+	"github.com/bwmarrin/discordgo"
 )
 
 type Client struct {
 	Token string
-	DGBot *gateway.Session
+	DGBot *discordgo.Session
 
 	UserID string
 
@@ -22,25 +22,25 @@ type Client struct {
 }
 
 func NewNandoClient(token string) (*Client, error) {
-  dg, err := core.NewBot(core.BotConfig{
-		Token: token,
-	})
-	
-  if err != nil {
+	dg, err := discordgo.New("Bot " + token)
+	if err != nil {
 		return nil, err
 	}
 
-	return &Client{
-    Token: token,
-    DGBot: dg,
-  }, nil
+	client := &Client{
+		Token: token,
+		DGBot: dg,
+	}
+
+	return client, nil
 }
 
 func (client *Client) HandleQuit() {
-  err := client.DGBot.Connect()
+	client.DGBot.Identify.Intents = discordgo.IntentsAll
+
+	err := client.DGBot.Open()
 	if err != nil {
-		log.Fatalln("Error connecting to Discord Gateway: ", err)
-		return
+		log.Fatalf("Error opening connection to Discord %s", err)
 	}
 
 	if client.BotRunningMessage != "" {
@@ -54,5 +54,6 @@ func (client *Client) HandleQuit() {
 	if client.BotClosingMessage != "" {
 		fmt.Println("\n" + client.BotClosingMessage)
 	}
+
 	client.DGBot.Close()
 }

@@ -4,7 +4,7 @@ import (
 	"log"
 	"strings"
 
-	"nando.vuelto.me/api"
+	"github.com/vuelto-org/nando/api"
 )
 
 func main() {
