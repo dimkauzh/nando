@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"strings"
 
@@ -22,7 +23,42 @@ func main() {
 	client.BotClosingMessage = "awww :("
 
 	client.AddHandler(newCommands)
+  var embed nando.Embed
+  author := nando.EmbedAuthor{
+    Author: "Balls",
+    AuthorURl: "https://youtube.com",
+    AuthorIcon: "",
+  }
 
+  body := nando.Body{
+    Title: "Balls",
+    Content: "More Balls",
+    TitleURL: "https://youtube.com",
+  }
+
+  footer := nando.Footer{
+    Text: "BBalls",
+    FooterIcon: "",
+  }
+  embed.Author = author
+  embed.Body = body
+  embed.Footer = footer
+  
+   embed.Fields = []nando.Field{nando.Field{
+    Title: "Field",
+    Content: "BBalls",
+    Inline: false,
+  },
+  nando.Field{
+    Title: "Field2",
+    Content: "BBalls",
+    Inline: true,
+  },
+
+}
+
+  embed.Color = nando.Hex("#a903fc")
+  client.SendMessageInChannel("1212849534397583360", nando.CompileEmbed(embed))
 	client.HandleQuit()
 }
 
@@ -32,6 +68,7 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	}
 
 	if m.Content == "ping" {
+    fmt.Print("Pinf")
 		c.SendMessageInChannel(m.ChannelID, "Pong!")
 	}
 
@@ -41,14 +78,81 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	if strings.ToLower(m.Content) == "walter white" {
 		c.SendMessageInChannel(m.ChannelID, "Walter Black")
 	}
+  if strings.ToLower(m.Content) == "embed"{
+  var embed nando.Embed
+  author := nando.EmbedAuthor{
+    Author: "Balls",
+    AuthorURl: "https://youtube.com",
+    AuthorIcon: "",
+  }
+
+  body := nando.Body{
+    Title: "Balls",
+    Content: "More Balls",
+    TitleURL: "",
+  }
+
+  footer := nando.Footer{
+    Text: "BBalls",
+    FooterIcon: "",
+  }
+  embed.Author = author
+  embed.Body = body
+  embed.Footer = footer
+  
+   embed.Fields = []nando.Field{nando.Field{
+    Title: "Field",
+    Content: "BBalls",
+    Inline: false,
+  },
+}
+
+  embed.Color = 0x00ff00
+  fmt.Print(nando.CompileEmbed(embed))
+  c.SendMessageInChannel(m.ChannelID, nando.CompileEmbed(embed))
+  }
 }
 
 func newCommands(c *nando.Client, i *nando.Interaction) {
+  var embed nando.Embed
+  author := nando.EmbedAuthor{
+    Author: "Balls",
+    AuthorURl: "https://youtube.com",
+    AuthorIcon: "",
+  }
+
+  body := nando.Body{
+    Title: "Balls",
+    Content: "More Balls",
+    TitleURL: "https://youtube.com",
+  }
+
+  footer := nando.Footer{
+    Text: "BBalls",
+    FooterIcon: "",
+  }
+  embed.Author = author
+  embed.Body = body
+  embed.Footer = footer
+  
+   embed.Fields = []nando.Field{nando.Field{
+    Title: "Field",
+    Content: "BBalls",
+    Inline: false,
+  },
+  nando.Field{
+    Title: "Field2",
+    Content: "BBalls",
+    Inline: true,
+  },
+
+}
+
 	myCommands := []nando.Command{
 		{
 			Name:        "waaaaa",
 			Description: "Arguments go waaaaaaaaa",
-			Responce:    "Hell waaaa",
+			Response:    "Hell waaaa",
 			Arguments: []nando.Argument{
 				{
 					Name:        "arguments",
@@ -61,7 +165,7 @@ func newCommands(c *nando.Client, i *nando.Interaction) {
 		{
 			Name:        "weeeeeee",
 			Description: "Arguments go weeeeeee",
-			Responce:    "Hell weeee",
+			Response:    "Hell weeee",
 			Arguments: []nando.Argument{
 				{
 					Name:        "arguments",
@@ -74,7 +178,7 @@ func newCommands(c *nando.Client, i *nando.Interaction) {
 		{
 			Name:        "wooooo",
 			Description: "Arguments go wooooooo",
-			Responce:    "Hell wooooo",
+			Response:    "Hell wooooo",
 			Arguments: []nando.Argument{
 				{
 					Name:        "arguments",
@@ -84,6 +188,11 @@ func newCommands(c *nando.Client, i *nando.Interaction) {
 				},
 			},
 		},
+    {
+			Name:        "embed",
+			Description: "Arguments go wooooooo",
+			Response:    nando.CompileEmbed(embed),
+    },
 	}
 
 	err := i.NewCommands(myCommands)

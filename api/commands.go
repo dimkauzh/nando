@@ -7,7 +7,7 @@ import (
 type Command struct {
 	Name        string
 	Description string
-	Responce    any
+	Response    any
 	Arguments   []Argument
 }
 
@@ -52,7 +52,7 @@ func (interaction *Interaction) NewCommand(Command Command) error {
 
 func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
 	name := CommandStruct.Name
-	responce := CommandStruct.Responce.(string)
+	responce := CommandStruct.Response.(string)
 
 	if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
 		err := interaction.Session.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
