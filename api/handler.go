@@ -2,7 +2,7 @@ package nando
 
 import (
 	"github.com/bwmarrin/discordgo"
-	"github.com/vuelto-org/nando/internal/trita"
+	"nando.vuelto.me/internal/trita"
 )
 
 func (client *Client) AddHandler(YourFunc any) {
