@@ -11,16 +11,16 @@ type Command struct {
 	Arguments   []Argument
 }
 
-func (interaction *Interaction) NewCommands(Commands []Command) error {
+func (client *Client) NewCommands(Commands []Command) error {
 	for _, cmd := range Commands {
-		err := interaction.NewCommand(cmd)
+		err := client.NewCommand(cmd)
 		if err != nil {
 			return err
 		}
 	}
 	return nil
 }
-func (interaction *Interaction) NewCommand(Command Command) error {
+func (client *Client) NewCommand(Command Command) error {
 	var options []*discordgo.ApplicationCommandOption
 
 	for _, args := range Command.Arguments {
@@ -39,13 +39,11 @@ func (interaction *Interaction) NewCommand(Command Command) error {
 		Description: Command.Description,
 		Options:     options,
 	}
-	go func() error {
-		_, err := interaction.Session.ApplicationCommandCreate(interaction.Client.UserID, interaction.GuildID, &commands)
-		if err != nil {
-			return err
-		}
-		return nil
-	}()
+	_, err := client.DGBot.ApplicationCommandCreate(client.UserID, client.GuildID, &commands)
+	if err != nil {
+		return err
+	}
+
 	return nil
 
 }

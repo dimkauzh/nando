@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func LoadToken(YourTokenName string) (string, error) {
+func LoadFromEnv(YourTokenName string) (string, error) {
 	err := godotenv.Load(".env")
 	if err != nil {
 		return "", err

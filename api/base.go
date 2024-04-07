@@ -15,34 +15,50 @@ type Client struct {
 	Token string
 	DGBot *discordgo.Session
 
-	UserID string
+	UserID  string
+	GuildID string
 
-	BotRunningMessage string
-	BotClosingMessage string
+	BotRunningMessage    string
+	BotConnectingMessage string
+	BotClosingMessage    string
 }
 
-func NewNandoClient(token string) (*Client, error) {
+func NewNandoClient(token string, guildid string) (*Client, error) {
 	dg, err := discordgo.New("Bot " + token)
 	if err != nil {
 		return nil, err
 	}
 
 	client := &Client{
-		Token: token,
-		DGBot: dg,
+		Token:   token,
+		DGBot:   dg,
+		GuildID: guildid,
+	}
+
+	if guildid == "none" {
+		client.GuildID = ""
 	}
 
 	return client, nil
 }
 
-func (client *Client) HandleQuit() {
+func (client *Client) Connect() {
 	client.DGBot.Identify.Intents = discordgo.IntentsAll
+
+	if client.BotConnectingMessage != "" {
+		fmt.Println(client.BotConnectingMessage)
+	}
 
 	err := client.DGBot.Open()
 	if err != nil {
 		log.Fatalf("Error opening connection to Discord %s", err)
 	}
 
+	client.UserID = client.DGBot.State.User.ID
+
+}
+
+func (client *Client) HandleQuit() {
 	if client.BotRunningMessage != "" {
 		fmt.Println(client.BotRunningMessage)
 	}
