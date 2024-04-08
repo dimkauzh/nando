@@ -2,30 +2,32 @@ package main
 
 import (
 	"log"
-	"os"
 
-	"github.com/joho/godotenv"
 	"github.com/vuelto-org/nando/api"
 )
 
-func LoadToken() string {
-	err := godotenv.Load(".env")
-	if err != nil {
-		log.Fatalf("Error loading .env file: %s", err)
-	}
-
-	return os.Getenv("token")
-}
 
 func main() {
-	tk := LoadToken()
-	client, err := nando.NewNandoClient(tk)
+	tk, err := nando.LoadFromEnv("token")
+  if err != nil {
+    panic(err)
+  }
+
+  gd, err := nando.LoadFromEnv("guildid")
+  if err != nil {
+    panic(err)
+  }
+
+	client, err := nando.NewNandoClient(tk, gd)
 	if err != nil {
 		log.Fatalf("Error creating new Client: %s", err)
 	}
 
+  client.Connect()
+
 	// Optional, added this for fun
 	client.BotRunningMessage = "yay :)"
+  client.BotConnectingMessage = "cmon :|"
 	client.BotClosingMessage = "awww :("
 
 	client.HandleQuit()

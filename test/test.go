@@ -50,17 +50,15 @@ var myCommands = []nando.Command{
 	},
 	{
 		Name:        "goos",
-		Description: "Arguments go bowowowowbowowowo",
-		Response:    "Hell YEAH",
-		Arguments: []nando.Argument{
-			{
-				Name:        "arguments1",
-				Description: "First agument",
-				ReturnType:  nando.TypeInt,
-				Required:    false,
-			},
-		},
+		Description: "HIIIIII GOOOOOSY GOOS",
+		Response:    "I LOVE GOOS <3",
+		
 	},
+  {
+    Name: "froxcey",
+    Description: "LETSGOOOOO",
+    Response: "# ZIG AND NEOVIM LETSGOOOO",
+  },
 }
 
 func main() {
