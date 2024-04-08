@@ -52,13 +52,12 @@ var myCommands = []nando.Command{
 		Name:        "goos",
 		Description: "HIIIIII GOOOOOSY GOOS",
 		Response:    "I LOVE GOOS <3",
-		
 	},
-  {
-    Name: "froxcey",
-    Description: "LETSGOOOOO",
-    Response: "# ZIG AND NEOVIM LETSGOOOO",
-  },
+	{
+		Name:        "froxcey",
+		Description: "LETSGOOOOO",
+		Response:    "# ZIG AND NEOVIM LETSGOOOO",
+	},
 }
 
 func main() {
