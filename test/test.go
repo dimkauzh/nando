@@ -58,6 +58,11 @@ var myCommands = []nando.Command{
 		Description: "LETSGOOOOO",
 		Response:    "# ZIG AND NEOVIM LETSGOOOO",
 	},
+	{
+		Name:        "froggy",
+		Description: "frogyy little froggy, jumping on a bed",
+		Response:    "https://tenor.com/view/frog-dancing-dance-moves-grooves-moves-gif-17121666",
+	},
 }
 
 func main() {
@@ -66,14 +71,14 @@ func main() {
 		log.Fatalf("Err loading env file: %s", err)
 	}
 
-	var gd string
+	var gi string
 
-	gd, err = nando.LoadFromEnv("guildid")
+	gi, err = nando.LoadFromEnv("guildid")
 	if err != nil {
 		log.Fatalf("Err loading env file: %s", err)
 	}
 
-	client, err := nando.NewNandoClient(tk, gd)
+	client, err := nando.NewNandoClient(tk, gi)
 	if err != nil {
 		log.Fatalf("Error creating new Client: %s", err)
 	}

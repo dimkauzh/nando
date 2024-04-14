@@ -9,6 +9,7 @@ type Command struct {
 	Description string
 	Response    any
 	Arguments   []Argument
+	ID          string
 }
 
 func (client *Client) NewCommands(Commands []Command) error {
@@ -39,13 +40,13 @@ func (client *Client) NewCommand(Command Command) error {
 		Description: Command.Description,
 		Options:     options,
 	}
-	_, err := client.DGBot.ApplicationCommandCreate(client.UserID, client.GuildID, &commands)
+	cmd, err := client.DGBot.ApplicationCommandCreate(client.UserID, client.GuildID, &commands)
 	if err != nil {
 		return err
 	}
+	Command.ID = cmd.ID
 
 	return nil
-
 }
 
 func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {

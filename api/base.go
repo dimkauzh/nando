@@ -21,6 +21,8 @@ type Client struct {
 	BotRunningMessage    string
 	BotConnectingMessage string
 	BotClosingMessage    string
+
+	AllCommands []Command
 }
 
 func NewNandoClient(token string, guildid string) (*Client, error) {
