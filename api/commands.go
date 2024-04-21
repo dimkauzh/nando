@@ -92,3 +92,36 @@ func (interaction *Interaction) ReceiveCommandArgs(YourCommand Command) any {
 	}
 	return returnValue
 }
+
+func (client *Client) RemoveCommand(command Command) error {
+	err := client.DGBot.ApplicationCommandDelete(client.UserID, client.GuildID, command.ID)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func (client *Client) RemoveCommands(command []Command) error {
+	for _, cmd := range command {
+		err := client.RemoveCommand(cmd)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (client *Client) RemoveAllCommands() error {
+	registeredCommands, err := client.DGBot.ApplicationCommands(client.UserID, client.GuildID)
+	if err != nil {
+		return err
+	}
+
+	for _, rcmd := range registeredCommands {
+		err := client.DGBot.ApplicationCommandDelete(client.UserID, client.GuildID, rcmd.ID)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}

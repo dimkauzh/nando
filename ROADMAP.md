@@ -13,12 +13,12 @@ This is the roadmap to the new versions. This will contain all the ideas and pla
     - [x] Replies
         - [x] Replying to commands
 
-- [ ] Commands
+- [x] Commands
     - [x] Creating commands
     - [x] Adding a responce to it
     - [x] Arguments
-    - [ ] Removing commands
-    - [ ] Fetching all commands
+    - [x] Removing commands
+    - [x] Fetching all commands
 
 <!--- SPECTRUM -->
 - [x] Embeds

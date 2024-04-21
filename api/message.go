@@ -1,8 +1,10 @@
 package nando
 
 import (
-	"github.com/bwmarrin/discordgo"
 	"log"
+
+	"github.com/bwmarrin/discordgo"
+	"github.com/vuelto-org/nando/internal/trita"
 )
 
 type Message struct {
@@ -15,20 +17,12 @@ type Message struct {
 	Email     string
 }
 
-func (client *Client) SendMessageInChannel(ChannelID string, Message interface{}) {
-	v1, isString := Message.(string)
-	log.Print(v1)
-	if isString {
-		client.DGBot.ChannelMessageSend(ChannelID, v1)
-	}
-	v2, isEmbed := Message.(*discordgo.MessageEmbed)
-	log.Print(v2)
-	if isEmbed {
-		// send it
-		client.DGBot.ChannelMessageSendEmbed(ChannelID, v2)
+func (client *Client) SendMessageInChannel(ChannelID string, Message any) {
+	if trita.YourType(Message) == trita.YourType("") {
+		client.DGBot.ChannelMessageSend(ChannelID, Message.(string))
+	} else if trita.YourType(Message) == trita.YourType(Embed{}) {
+		client.DGBot.ChannelMessageSendEmbed(ChannelID, Message.(*discordgo.MessageEmbed))
 	} else {
-
-		log.Fatal("Unkown Message Type")
+		log.Fatalln("Type Unknown")
 	}
-
 }

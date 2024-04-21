@@ -63,17 +63,21 @@ var myCommands = []nando.Command{
 		Description: "frogyy little froggy, jumping on a bed",
 		Response:    "https://tenor.com/view/frog-dancing-dance-moves-grooves-moves-gif-17121666",
 	},
+	{
+		Name:        "minor-inconvenience",
+		Description: "VETTEL IS LEADING THE RACE",
+		Response:    "https://tenor.com/view/f1-gif-8687200129990498193",
+	},
 }
 
 func main() {
 	tk, err := nando.LoadFromEnv("token")
 	if err != nil {
 		log.Fatalf("Err loading env file: %s", err)
+		panic(err)
 	}
 
-	var gi string
-
-	gi, err = nando.LoadFromEnv("guildid")
+	gi, err := nando.LoadFromEnv("guildid")
 	if err != nil {
 		log.Fatalf("Err loading env file: %s", err)
 	}
@@ -100,6 +104,7 @@ func main() {
 			log.Fatalf("Command could not be found or registed %s", err)
 		}
 	})
+	client.AddHandler(messageCreate)
 
 	client.HandleQuit()
 }
@@ -119,5 +124,9 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	}
 	if strings.ToLower(m.Content) == "walter white" {
 		c.SendMessageInChannel(m.ChannelID, "Walter Black")
+	}
+	if m.Content == "delete all commands" {
+		fmt.Println("Deleting commands")
+		c.RemoveAllCommands()
 	}
 }
