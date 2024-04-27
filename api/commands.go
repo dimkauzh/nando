@@ -1,7 +1,10 @@
 package nando
 
 import (
+	"log"
+
 	"github.com/bwmarrin/discordgo"
+	"github.com/vuelto-org/nando/internal/trita"
 )
 
 type Command struct {
@@ -51,18 +54,38 @@ func (client *Client) NewCommand(Command Command) error {
 
 func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
 	name := CommandStruct.Name
-	responce := CommandStruct.Response.(string)
 
-	if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
-		err := interaction.Session.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
-			Type: discordgo.InteractionResponseChannelMessageWithSource,
-			Data: &discordgo.InteractionResponseData{
-				Content: responce,
-			},
-		})
-		if err != nil {
-			return err
+	if trita.YourType(CommandStruct.Response) == trita.YourType("") {
+		responce := CommandStruct.Response.(string)
+
+		if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
+			err := interaction.Session.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
+				Type: discordgo.InteractionResponseChannelMessageWithSource,
+				Data: &discordgo.InteractionResponseData{
+					Content: responce,
+				},
+			})
+			if err != nil {
+				return err
+			}
 		}
+	} else if trita.YourType(CommandStruct.Response) == trita.YourType(Embed{}) {
+		responce := CommandStruct.Response.(Embed).Compile()
+
+		if interaction.DGInteractionCreate.ApplicationCommandData().Name == name {
+			err := interaction.Session.InteractionRespond(interaction.DGInteractionCreate.Interaction, &discordgo.InteractionResponse{
+				Type: discordgo.InteractionResponseChannelMessageWithSource,
+				Data: &discordgo.InteractionResponseData{
+					Embeds: []*discordgo.MessageEmbed{responce.DGMessageEmbed},
+				},
+			})
+			if err != nil {
+				return err
+			}
+		}
+
+	} else {
+		log.Fatalf("Response type unknown.")
 	}
 	return nil
 }

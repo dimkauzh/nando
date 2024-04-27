@@ -68,6 +68,18 @@ var myCommands = []nando.Command{
 		Description: "VETTEL IS LEADING THE RACE",
 		Response:    "https://tenor.com/view/f1-gif-8687200129990498193",
 	},
+	{
+		Name:        "embed",
+		Description: "testing embeds + commands",
+		Response: nando.Embed{
+			Body: nando.Body{
+				Content: "Testing the balls",
+			},
+			Footer: nando.Footer{
+				Text: "bye bye",
+			},
+		},
+	},
 }
 
 func main() {
@@ -115,7 +127,6 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	}
 
 	if m.Content == "ping" {
-		fmt.Print("Pinf")
 		c.SendMessageInChannel(m.ChannelID, "Pong!")
 	}
 

@@ -19,9 +19,11 @@ type Message struct {
 
 func (client *Client) SendMessageInChannel(ChannelID string, Message any) {
 	if trita.YourType(Message) == trita.YourType("") {
-		client.DGBot.ChannelMessageSend(ChannelID, Message.(string))
+		message := Message.(string)
+		client.DGBot.ChannelMessageSend(ChannelID, message)
 	} else if trita.YourType(Message) == trita.YourType(Embed{}) {
-		client.DGBot.ChannelMessageSendEmbed(ChannelID, Message.(*discordgo.MessageEmbed))
+		message := Message.(Embed).Compile()
+		client.DGBot.ChannelMessageSendEmbed(ChannelID, message.DGMessageEmbed)
 	} else {
 		log.Fatalln("Type Unknown")
 	}

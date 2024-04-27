@@ -7,9 +7,9 @@ import (
 )
 
 type EmbedAuthor struct {
-	Author     string // author name
-	AuthorURl  string // url for field if needed
-	AuthorIcon string // url to icon
+	Author     string
+	AuthorURl  string
+	AuthorIcon string
 }
 
 type Body struct {
@@ -19,7 +19,7 @@ type Body struct {
 }
 type Footer struct {
 	Text       string
-	FooterIcon string // url
+	FooterIcon string
 }
 
 type Field struct {
@@ -33,10 +33,12 @@ type Embed struct {
 	Body   Body
 	Footer Footer
 	Fields []Field
-	Color  int //hex num look at table in docs
+	Color  int
+
+	DGMessageEmbed *discordgo.MessageEmbed
 }
 
-func CompileEmbed(e Embed) *discordgo.MessageEmbed {
+func (e Embed) Compile() Embed {
 	embed := &discordgo.MessageEmbed{
 		Title:       e.Body.Title,
 		Description: e.Body.Content,
@@ -67,7 +69,9 @@ func CompileEmbed(e Embed) *discordgo.MessageEmbed {
 		})
 	}
 	embed.Fields = fields
-	return embed
+
+	e.DGMessageEmbed = embed
+	return e
 }
 
 func RGB(r, g, b uint8) int {
