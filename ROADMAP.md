@@ -20,5 +20,16 @@ This is the roadmap to the new versions. This will contain all the ideas and pla
     - [x] Removing commands
     - [x] Fetching all commands
 
-<!--- SPECTRUM -->
 - [x] Embeds
+
+- [x] Multiplatform
+    - [x] Scalable code
+    - [x] Easy drop-in platform support
+    - [x] NandoType
+
+- [x] Guilded
+    - [x] Port Client
+    - [x] Port Handler
+    - [x] Port Message Fetching
+    - [x] Port Commands
+    - [x] Port Embeds
