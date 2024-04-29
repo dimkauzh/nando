@@ -5,11 +5,11 @@ import (
 	"os"
 )
 
-func LoadFromEnv(YourTokenName string) (string, error) {
+func LoadFromEnv(VarName string) (string, error) {
 	err := godotenv.Load(".env")
 	if err != nil {
 		return "", err
 	}
 
-	return os.Getenv(YourTokenName), nil
+	return os.Getenv(VarName), nil
 }

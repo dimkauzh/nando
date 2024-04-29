@@ -9,36 +9,35 @@ func (client *Client) AddHandler(YourFunc any) {
 	funcArg := trita.NewTritaValue(YourFunc)
 
 	if funcArg.TypeArgument(1) == trita.YourType((*Message)(nil)) {
-		client.DGBot.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
-			msg := &Message{
-				AuthorID:  m.Author.ID,
-				Content:   m.Content,
-				ChannelID: m.ChannelID,
-				Username:  m.Author.Username,
-				Email:     m.Author.Email,
+		if client.Config.Discord.Enabled {
+			client.Config.Discord.Session.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
+				msg := &Message{
+					AuthorID:  m.Author.ID,
+					Content:   m.Content,
+					ChannelID: m.ChannelID,
+					Username:  m.Author.Username,
+					Email:     m.Author.Email,
+				}
+				msg.Platform.Discord = m
+				client.Config.Discord.UserID = s.State.User.ID
 
-				DGMessageCreate: m,
-			}
-
-			client.UserID = s.State.User.ID
-
-			funcArg.Call(client, msg)
-		})
+				funcArg.Call(client, msg)
+			})
+		}
 
 	} else if funcArg.TypeArgument(1) == trita.YourType((*Interaction)(nil)) {
-		client.DGBot.AddHandler(func(s *discordgo.Session, i *discordgo.InteractionCreate) {
-			inter := &Interaction{
-				GuildID: i.GuildID,
-				Client:  client,
+		if client.Config.Discord.Enabled {
+			client.Config.Discord.Session.AddHandler(func(s *discordgo.Session, i *discordgo.InteractionCreate) {
+				inter := &Interaction{
+					Client: client,
+				}
 
-				Session: s,
+				inter.Interaction.Discord = i
 
-				DGInteractionCreate: i,
-			}
+				client.Config.Discord.UserID = s.State.User.ID
 
-			client.UserID = s.State.User.ID
-
-			funcArg.Call(client, inter)
-		})
+				funcArg.Call(client, inter)
+			})
+		}
 	}
 }

@@ -35,7 +35,7 @@ type Embed struct {
 	Fields []Field
 	Color  int
 
-	DGMessageEmbed *discordgo.MessageEmbed
+	PlatformEmbed NandoType
 }
 
 func (e Embed) Compile() Embed {
@@ -70,7 +70,7 @@ func (e Embed) Compile() Embed {
 	}
 	embed.Fields = fields
 
-	e.DGMessageEmbed = embed
+	e.PlatformEmbed.Discord = embed
 	return e
 }
 

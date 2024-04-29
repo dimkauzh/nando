@@ -94,7 +94,13 @@ func main() {
 		log.Fatalf("Err loading env file: %s", err)
 	}
 
-	client, err := nando.NewNandoClient(tk, gi)
+	client, err := nando.NewNandoClient(nando.Config{
+		Discord: nando.Platform{
+			Enabled: true,
+			Token:   tk,
+			GuildID: gi,
+		},
+	})
 	if err != nil {
 		log.Fatalf("Error creating new Client: %s", err)
 	}
@@ -122,9 +128,7 @@ func main() {
 }
 
 func messageCreate(c *nando.Client, m *nando.Message) {
-	if m.AuthorID == c.UserID {
-		return
-	}
+	m.OverlookBotMessages(c)
 
 	if m.Content == "ping" {
 		c.SendMessageInChannel(m.ChannelID, "Pong!")

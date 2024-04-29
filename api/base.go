@@ -12,51 +12,50 @@ import (
 )
 
 type Client struct {
-	Token string
-	DGBot *discordgo.Session
-
-	UserID  string
-	GuildID string
-
 	BotRunningMessage    string
 	BotConnectingMessage string
 	BotClosingMessage    string
 
 	AllCommands []Command
+
+	Config Config
 }
 
-func NewNandoClient(token string, guildid string) (*Client, error) {
-	dg, err := discordgo.New("Bot " + token)
-	if err != nil {
-		return nil, err
-	}
-
+func NewNandoClient(config Config) (*Client, error) {
 	client := &Client{
-		Token:   token,
-		DGBot:   dg,
-		GuildID: guildid,
+		Config: config,
 	}
 
-	if guildid == "none" {
-		client.GuildID = ""
+	if config.Discord.Enabled {
+		dg, err := discordgo.New("Bot " + client.Config.Discord.Token)
+		if err != nil {
+			return nil, err
+		}
+		client.Config.Discord.Session = dg
+
+		if client.Config.Discord.GuildID == "none" {
+			client.Config.Discord.GuildID = ""
+		}
 	}
 
 	return client, nil
 }
 
 func (client *Client) Connect() {
-	client.DGBot.Identify.Intents = discordgo.IntentsAll
-
 	if client.BotConnectingMessage != "" {
 		fmt.Println(client.BotConnectingMessage)
 	}
+	if client.Config.Discord.Enabled {
 
-	err := client.DGBot.Open()
-	if err != nil {
-		log.Fatalf("Error opening connection to Discord %s", err)
+		client.Config.Discord.Session.Identify.Intents = discordgo.IntentsAll
+
+		err := client.Config.Discord.Session.Open()
+		if err != nil {
+			log.Fatalf("Error opening connection to Discord %s", err)
+		}
+
+		client.Config.Discord.UserID = client.Config.Discord.Session.State.User.ID
 	}
-
-	client.UserID = client.DGBot.State.User.ID
 
 }
 
@@ -72,6 +71,7 @@ func (client *Client) HandleQuit() {
 	if client.BotClosingMessage != "" {
 		fmt.Println("\n" + client.BotClosingMessage)
 	}
-
-	client.DGBot.Close()
+	if client.Config.Discord.Enabled {
+		client.Config.Discord.Session.Close()
+	}
 }
