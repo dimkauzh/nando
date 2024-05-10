@@ -25,6 +25,18 @@ func (client *Client) NewCommands(Commands []Command) error {
 	return nil
 }
 func (client *Client) NewCommand(Command Command) error {
+	prefixHandler := func(prefix string, responce any) {
+		if prefix != "" {
+			client.AddHandler(func(c *Client, m *Message) {
+				m.OverlookBotMessages()
+
+				if m.Content == prefix+Command.Name {
+					c.SendMessageInChannel(m.ChannelID, responce)
+				}
+			})
+		}
+	}
+
 	if client.Config.Discord.Enabled {
 		var options []*discordgo.ApplicationCommandOption
 
@@ -49,22 +61,28 @@ func (client *Client) NewCommand(Command Command) error {
 			return err
 		}
 		Command.ID.Discord = cmd.ID
+
+		prefixHandler(client.Config.Discord.Prefix, Command.Response)
+	}
+	if client.Config.Guilded.Enabled {
+		prefixHandler(client.Config.Guilded.Prefix, Command.Response)
 	}
 
 	return nil
 }
 
-func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
-	name := CommandStruct.Name
+func (interaction *Interaction) RegisterCommand(Command Command) error {
+	name := Command.Name
+	config := interaction.Client.Config
 
-	if trita.YourType(CommandStruct.Response) == trita.YourType("") {
-		responce := CommandStruct.Response.(string)
+	if trita.YourType(Command.Response) == trita.YourType("") {
+		responce := Command.Response.(string)
 
-		if interaction.Client.Config.Discord.Enabled {
-			interactionCreate := interaction.Interaction.Discord.(discordgo.InteractionCreate)
+		if config.Discord.Enabled {
+			interactionCreate := interaction.Interaction.Discord.(*discordgo.InteractionCreate)
 
 			if interactionCreate.ApplicationCommandData().Name == name {
-				err := interaction.Client.Config.Discord.Session.InteractionRespond(interactionCreate.Interaction, &discordgo.InteractionResponse{
+				err := config.Discord.Session.InteractionRespond(interactionCreate.Interaction, &discordgo.InteractionResponse{
 					Type: discordgo.InteractionResponseChannelMessageWithSource,
 					Data: &discordgo.InteractionResponseData{
 						Content: responce,
@@ -75,11 +93,12 @@ func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
 				}
 			}
 		}
-	} else if trita.YourType(CommandStruct.Response) == trita.YourType(Embed{}) {
-		responce := CommandStruct.Response.(Embed).Compile()
+
+	} else if trita.YourType(Command.Response) == trita.YourType(Embed{}) {
+		responce := Command.Response.(Embed).Compile()
 
 		if interaction.Client.Config.Discord.Enabled {
-			interactionCreate := interaction.Interaction.Discord.(discordgo.InteractionCreate)
+			interactionCreate := interaction.Interaction.Discord.(*discordgo.InteractionCreate)
 
 			if interactionCreate.ApplicationCommandData().Name == name {
 				err := interaction.Client.Config.Discord.Session.InteractionRespond(interactionCreate.Interaction, &discordgo.InteractionResponse{
@@ -93,7 +112,6 @@ func (interaction *Interaction) RegisterCommand(CommandStruct Command) error {
 				}
 			}
 		}
-
 	} else {
 		log.Fatalf("Response type unknown.")
 	}
@@ -132,8 +150,9 @@ func (interaction *Interaction) ReceiveCommandArgs(YourCommand Command) any {
 }
 
 func (client *Client) RemoveCommand(command Command) error {
+	config := client.Config
 	if client.Config.Discord.Enabled {
-		err := client.Config.Discord.Session.ApplicationCommandDelete(client.Config.Discord.UserID, client.Config.Discord.GuildID, command.ID.Discord.(string))
+		err := config.Discord.Session.ApplicationCommandDelete(config.Discord.UserID, config.Discord.GuildID, command.ID.Discord.(string))
 		if err != nil {
 			return err
 		}

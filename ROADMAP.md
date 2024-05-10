@@ -19,6 +19,7 @@ This is the roadmap to the new versions. This will contain all the ideas and pla
     - [x] Arguments
     - [x] Removing commands
     - [x] Fetching all commands
+    - [x] Prefix commands
 
 - [x] Embeds
 

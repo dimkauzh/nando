@@ -15,10 +15,12 @@ type Message struct {
 	Content   string
 	ChannelID string
 	Email     string
+
+	Client *Client
 }
 
-func (message *Message) OverlookBotMessages(client *Client) {
-	if message.AuthorID == client.Config.Discord.UserID {
+func (message *Message) OverlookBotMessages() {
+	if message.AuthorID == message.Client.Config.Discord.UserID {
 		return
 	}
 }

@@ -10,6 +10,7 @@ type Config struct {
 
 type Platform struct {
 	Enabled bool
+	Prefix  string
 	Token   string
 	GuildID string
 	UserID  string

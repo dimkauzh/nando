@@ -99,6 +99,7 @@ func main() {
 			Enabled: true,
 			Token:   tk,
 			GuildID: gi,
+			Prefix:  "!",
 		},
 	})
 	if err != nil {
@@ -128,7 +129,7 @@ func main() {
 }
 
 func messageCreate(c *nando.Client, m *nando.Message) {
-	m.OverlookBotMessages(c)
+	m.OverlookBotMessages()
 
 	if m.Content == "ping" {
 		c.SendMessageInChannel(m.ChannelID, "Pong!")

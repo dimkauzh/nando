@@ -17,6 +17,8 @@ func (client *Client) AddHandler(YourFunc any) {
 					ChannelID: m.ChannelID,
 					Username:  m.Author.Username,
 					Email:     m.Author.Email,
+
+					Client: client,
 				}
 				msg.Platform.Discord = m
 				client.Config.Discord.UserID = s.State.User.ID
