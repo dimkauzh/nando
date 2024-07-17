@@ -19,3 +19,10 @@ type NandoType struct {
 	Guilded  any
 	Telegram any
 }
+
+type NandoIDType struct {
+	Discord  string
+	Guilded  string
+	Telegram string
+}
+

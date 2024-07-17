@@ -93,15 +93,16 @@ func main() {
 	if err != nil {
 		log.Fatalf("Err loading env file: %s", err)
 	}
+	_ = gi
 
 	client, err := nando.NewNandoClient(nando.Config{
 		Discord: nando.Platform{
 			Enabled: true,
 			Token:   tk,
-			GuildID: gi,
+			GuildID: "",
 			Prefix:  "!",
 		},
-	})
+		})
 	if err != nil {
 		log.Fatalf("Error creating new Client: %s", err)
 	}
@@ -122,7 +123,7 @@ func main() {
 		if err != nil {
 			log.Fatalf("Command could not be found or registed %s", err)
 		}
-	})
+		})
 	client.AddHandler(messageCreate)
 
 	client.HandleQuit()
