@@ -20,7 +20,7 @@ type Message struct {
 }
 
 type SentMessage struct {
-	MessageID string
+	MessageID NandoMessageType
 	ChannelID NandoIDType
 
 	Client *Client
@@ -40,7 +40,7 @@ func (client *Client) SendMessageInChannel(ChannelID string, Message any) *SentM
 	if client.Config.Discord.Enabled {
 		if trita.YourType(Message) == trita.YourType("") {
 			message := Message.(string)
-			sentMessage.MessageID.Discord,  _ = client.Config.Discord.Session.ChannelMessageSend(ChannelID, message)
+			sentMessage.MessageID.Discord, _ = client.Config.Discord.Session.ChannelMessageSend(ChannelID, message)
 		} else if trita.YourType(Message) == trita.YourType(Embed{}) {
 			message := Message.(Embed).Compile()
 			sentMessage.MessageID.Discord, _ = client.Config.Discord.Session.ChannelMessageSendEmbed(ChannelID, message.PlatformEmbed.Discord.(*discordgo.MessageEmbed))
@@ -48,20 +48,19 @@ func (client *Client) SendMessageInChannel(ChannelID string, Message any) *SentM
 			log.Fatalln("Type Unknown")
 		}
 	}
-	return sentMessage 
+	return sentMessage
 }
 
 func (sentmessage *SentMessage) Edit(Message any) {
 	if sentmessage.Client.Config.Discord.Enabled {
 		if trita.YourType(Message) == trita.YourType("") {
 			message := Message.(string)
-			sentmessage.Client.Config.Discord.Session.ChannelMessageEdit(sentmessage.ChannelID.Discord, sentmessage.MessageID.Discord.(*discordgo.Message), message) 
+			sentmessage.Client.Config.Discord.Session.ChannelMessageEdit(sentmessage.ChannelID.Discord, sentmessage.MessageID.Discord.ID, message)
 		} else if trita.YourType(Message) == trita.YourType(Embed{}) {
-			message := Message.(Embed).Compile()
+			Message.(Embed).Compile()
 		} else {
 			log.Fatalln("Type Unknown")
 		}
 
-
-	} 
+	}
 }

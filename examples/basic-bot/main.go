@@ -1,9 +1,7 @@
 package main
 
 import (
-	"log"
-
-	"github.com/vuelto-org/nando/api"
+	nando "github.com/vuelto-org/nando/api"
 )
 
 func main() {
@@ -17,10 +15,14 @@ func main() {
 		panic(err)
 	}
 
-	client, err := nando.NewNandoClient(tk, gd)
-	if err != nil {
-		log.Fatalf("Error creating new Client: %s", err)
-	}
+	client, err := nando.NewNandoClient(nando.Config{
+		Discord: nando.Platform{
+			Enabled: true,
+			Token:   tk,
+			GuildID: gd,
+			Prefix:  "!",
+		},
+	})
 
 	client.Connect()
 

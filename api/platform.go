@@ -4,7 +4,6 @@ import "github.com/bwmarrin/discordgo"
 
 type Config struct {
 	Discord  Platform
-	Guilded  Platform
 	Telegram Platform
 }
 

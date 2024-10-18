@@ -16,13 +16,15 @@ var TypeUser = NandoType{
 
 type NandoType struct {
 	Discord  any
-	Guilded  any
 	Telegram any
 }
 
 type NandoIDType struct {
 	Discord  string
-	Guilded  string
 	Telegram string
 }
 
+type NandoMessageType struct {
+	Discord  *discordgo.Message
+	Telegram any
+}

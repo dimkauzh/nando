@@ -2,6 +2,7 @@ package nando
 
 import (
 	"log"
+	"reflect"
 
 	"github.com/bwmarrin/discordgo"
 	"github.com/vuelto-org/nando/internal/trita"
@@ -64,9 +65,6 @@ func (client *Client) NewCommand(Command Command) error {
 
 		prefixHandler(client.Config.Discord.Prefix, Command.Response)
 	}
-	if client.Config.Guilded.Enabled {
-		prefixHandler(client.Config.Guilded.Prefix, Command.Response)
-	}
 
 	return nil
 }
@@ -105,6 +103,37 @@ func (interaction *Interaction) RegisterCommand(Command Command) error {
 					Type: discordgo.InteractionResponseChannelMessageWithSource,
 					Data: &discordgo.InteractionResponseData{
 						Embeds: []*discordgo.MessageEmbed{responce.PlatformEmbed.Discord.(*discordgo.MessageEmbed)},
+					},
+				})
+				if err != nil {
+					return err
+				}
+			}
+		}
+	} else if trita.YourType(Command.Response).(reflect.Type).Kind() == trita.Func {
+		function := trita.NewTritaValue(Command.Response)
+		interactionCreate := interaction.Interaction.Discord.(*discordgo.InteractionCreate)
+
+		if interactionCreate.ApplicationCommandData().Name == name {
+			if function.HasReturn() {
+				returnValue := function.Call()
+
+				err := config.Discord.Session.InteractionRespond(interactionCreate.Interaction, &discordgo.InteractionResponse{
+					Type: discordgo.InteractionResponseChannelMessageWithSource,
+					Data: &discordgo.InteractionResponseData{
+						Content: returnValue[0].Interface().(string),
+					},
+				})
+				if err != nil {
+					return err
+				}
+			} else if !function.HasReturn() {
+				function.Call()
+
+				err := config.Discord.Session.InteractionRespond(interactionCreate.Interaction, &discordgo.InteractionResponse{
+					Type: discordgo.InteractionResponseChannelMessageWithSource,
+					Data: &discordgo.InteractionResponseData{
+						Content: "_**No response provided**_",
 					},
 				})
 				if err != nil {
@@ -170,15 +199,15 @@ func (client *Client) RemoveCommands(command []Command) error {
 	return nil
 }
 
-func (client *Client) RemoveAllCommands() error {
+func (client *Client) RemoveAllCommands(guild string) error {
 	if client.Config.Discord.Enabled {
-		registeredCommands, err := client.Config.Discord.Session.ApplicationCommands(client.Config.Discord.UserID, client.Config.Discord.GuildID)
+		guildRegisteredCommands, err := client.Config.Discord.Session.ApplicationCommands(client.Config.Discord.UserID, guild)
 		if err != nil {
 			return err
 		}
 
-		for _, rcmd := range registeredCommands {
-			err := client.Config.Discord.Session.ApplicationCommandDelete(client.Config.Discord.UserID, client.Config.Discord.GuildID, rcmd.ID)
+		for _, rcmd := range guildRegisteredCommands {
+			err := client.Config.Discord.Session.ApplicationCommandDelete(client.Config.Discord.UserID, guild, rcmd.ID)
 			if err != nil {
 				return err
 			}

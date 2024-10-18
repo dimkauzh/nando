@@ -1,12 +1,14 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"strings"
 
-	"github.com/vuelto-org/nando/api"
+	nando "github.com/vuelto-org/nando/api"
 )
+
+var ct *nando.Client = nil
+var gd string = ""
 
 var myCommands = []nando.Command{
 	{
@@ -69,6 +71,20 @@ var myCommands = []nando.Command{
 		Response:    "https://tenor.com/view/f1-gif-8687200129990498193",
 	},
 	{
+		Name:        "function",
+		Description: "testing functions",
+		Response: func() {
+			log.Println("Hello")
+		},
+	},
+	{
+		Name:        "clean",
+		Description: "cleaning the command list",
+		Response: func() {
+			ct.RemoveAllCommands(gd)
+		},
+	},
+	{
 		Name:        "embed",
 		Description: "testing embeds + commands",
 		Response: nando.Embed{
@@ -93,16 +109,18 @@ func main() {
 	if err != nil {
 		log.Fatalf("Err loading env file: %s", err)
 	}
-	_ = gi
+	gd = gi
 
 	client, err := nando.NewNandoClient(nando.Config{
 		Discord: nando.Platform{
 			Enabled: true,
 			Token:   tk,
-			GuildID: "",
+			GuildID: gi,
 			Prefix:  "!",
 		},
-		})
+	})
+	ct = client
+
 	if err != nil {
 		log.Fatalf("Error creating new Client: %s", err)
 	}
@@ -123,7 +141,7 @@ func main() {
 		if err != nil {
 			log.Fatalf("Command could not be found or registed %s", err)
 		}
-		})
+	})
 	client.AddHandler(messageCreate)
 
 	client.HandleQuit()
@@ -133,7 +151,8 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	m.OverlookBotMessages()
 
 	if m.Content == "ping" {
-		c.SendMessageInChannel(m.ChannelID, "Pong!")
+		mm := c.SendMessageInChannel(m.ChannelID, "Pong!")
+		mm.Edit("Pong! Pong!")
 	}
 
 	if m.Content == "pong" {
@@ -142,8 +161,9 @@ func messageCreate(c *nando.Client, m *nando.Message) {
 	if strings.ToLower(m.Content) == "walter white" {
 		c.SendMessageInChannel(m.ChannelID, "Walter Black")
 	}
-	if m.Content == "delete all commands" {
-		fmt.Println("Deleting commands")
-		c.RemoveAllCommands()
+	if m.Content == "dl" {
+		c.SendMessageInChannel(m.ChannelID, "Deleting all commands")
+		c.RemoveAllCommands("")
+		c.RemoveAllCommands(c.Config.Discord.GuildID)
 	}
 }
