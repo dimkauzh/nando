@@ -4,7 +4,7 @@ import (
 	"log"
 
 	"github.com/bwmarrin/discordgo"
-	"github.com/vuelto-org/nando/internal/trita"
+	"vuelto.me/nando/internal/trita"
 )
 
 type Message struct {
@@ -58,6 +58,7 @@ func (sentmessage *SentMessage) Edit(Message any) {
 			sentmessage.Client.Config.Discord.Session.ChannelMessageEdit(sentmessage.ChannelID.Discord, sentmessage.MessageID.Discord.ID, message)
 		} else if trita.YourType(Message) == trita.YourType(Embed{}) {
 			Message.(Embed).Compile()
+			sentmessage.Client.Config.Discord.Session.ChannelMessageEditEmbed(sentmessage.ChannelID.Discord, sentmessage.MessageID.Discord.ID, Message.(Embed).PlatformEmbed.Discord.(*discordgo.MessageEmbed))
 		} else {
 			log.Fatalln("Type Unknown")
 		}

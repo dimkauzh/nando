@@ -24,8 +24,18 @@ This is the roadmap to the new versions. This will contain all the ideas and pla
   - [x] Prefix commands
 
 - [x] Embeds
+  - [x] Building embeds
+    - [x] Author
+    - [x] Title
+    - [x] Description
+    - [x] Fields
+    - [x] Footer
+    - [x] Body
+  - [x] Creating embeds
+  - [ ] Editing embeds
+  - [x] Sending embeds
 
 - [x] Multiplatform
-  - [x] Scalable code
-  - [x] Easy drop-in platform support
-  - [x] NandoType
+  - [ ] Scalable code
+  - [ ] Easy drop-in platform support
+  - [x] NandoTypes for easy platform support

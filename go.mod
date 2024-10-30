@@ -1,4 +1,4 @@
-module github.com/vuelto-org/nando
+module vuelto.me/nando
 
 go 1.18
 

@@ -1,7 +1,7 @@
 package main
 
 import (
-	nando "github.com/vuelto-org/nando/api"
+	nando "vuelto.me/nando/api"
 )
 
 func main() {

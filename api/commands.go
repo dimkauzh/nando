@@ -5,7 +5,7 @@ import (
 	"reflect"
 
 	"github.com/bwmarrin/discordgo"
-	"github.com/vuelto-org/nando/internal/trita"
+	"vuelto.me/nando/internal/trita"
 )
 
 type Command struct {
