@@ -1,9 +1,9 @@
-module vuelto.me/nando
+module codeberg.org/dimkauzh/nando
 
 go 1.18
 
 require (
-	github.com/bwmarrin/discordgo v0.27.1 // direct
+	github.com/bwmarrin/discordgo v0.28.1 // direct
 	github.com/joho/godotenv v1.5.1 // direct
 )
 

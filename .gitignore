@@ -24,3 +24,6 @@ go.work
 bin/
 tmp/
 
+# Direnv
+.envrc
+.direnv

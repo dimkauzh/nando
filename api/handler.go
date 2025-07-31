@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 vuelto-org
+ * Copyright (C) 2024 Dima (@dimkauzh)
  *
  * This file is part of the Nando project, licensed under the Vuelto License V1.
  * Primary License: GNU GPLv3 or later (see <https://www.gnu.org/licenses/>).
@@ -12,8 +12,8 @@
 package nando
 
 import (
+	"codeberg.org/dimkauzh/nando/internal/trita"
 	"github.com/bwmarrin/discordgo"
-	"vuelto.me/nando/internal/trita"
 )
 
 func (client *Client) AddHandler(YourFunc any) {

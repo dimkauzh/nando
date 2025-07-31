@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 vuelto-org
+ * Copyright (C) 2024 Dima (@dimkauzh)
  *
  * This file is part of the Nando project, licensed under the Vuelto License V1.
  * Primary License: GNU GPLv3 or later (see <https://www.gnu.org/licenses/>).
@@ -15,8 +15,8 @@ import (
 	"log"
 	"reflect"
 
+	"codeberg.org/dimkauzh/nando/internal/trita"
 	"github.com/bwmarrin/discordgo"
-	"vuelto.me/nando/internal/trita"
 )
 
 type Command struct {

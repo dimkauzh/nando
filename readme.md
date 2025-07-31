@@ -21,7 +21,7 @@ Nando simplifies multi-platform development by providing a unified API layer tha
 ## 📦 Installation
 
 ```bash
-go get -u vuelto.me/nando
+go get -u codeberg.org/dimkauzh/nando
 ```
 
 > [!NOTE]
@@ -33,7 +33,7 @@ go get -u vuelto.me/nando
 package main
 
 import (
-	nando "vuelto.me/nando/api"
+	nando "codeberg.org/dimkauzh/nando/api"
 )
 
 func main() {
@@ -42,6 +42,7 @@ func main() {
 		panic(err)
 	}
 
+	// Optional, empty string for global commands
 	gd, err := nando.LoadFromEnv("guildid")
 	if err != nil {
 		panic(err)
@@ -51,6 +52,7 @@ func main() {
 		Discord: nando.Platform{
 			Enabled: true,
 			Token:   tk,
+			// Empty string for global commands
 			GuildID: gd,
 			Prefix:  "!",
 		},
@@ -64,7 +66,7 @@ func main() {
 	client.BotClosingMessage = "awww :("
 
 	client.HandleQuit()
-
+}
 ```
 
 ## 🛠️ Supported Platforms
@@ -72,11 +74,11 @@ func main() {
 | Platform | Status | Package |
 |----------|--------|---------|
 | Discord  | ✅     | [discordgo](https://github.com/bwmarrin/discordgo) |
-| Slack    | 📝     | Coming Soon |
+| Matrix   | 📅     | Coming Soon |
+| Slack    | 📅     | Coming Soon |
+| IRC      | 📅     | Coming Soon |
 | Telegram | 📝     | Coming Soon |
 | Revolt   | 📝     | Coming Soon |
-| Matrix   | 📝     | Coming Soon |
-| IRC      | 📝     | Coming Soon |
 | RCS      | 📝     | Coming Soon |
 
 > [!NOTE]
@@ -84,15 +86,13 @@ func main() {
 
 ### Status Legend
 - 🚧 In Development
-- 📝 Planned
+- 📅 Planned
+- 📝 Possibly coming
 - ✅ Finished
 
 ## 📚 Documentation
 
 Detailed documentation and examples are currently in progress. Please refer to the __examples__ directory for usage examples.
-
-> [!TIP]
-> Use the [GoDoc](https://pkg.go.dev/vuelto.me/nando) page for API documentation. Use the [examples](examples) directory for usage examples.
 
 ## 🤝 Contributing
 
@@ -109,7 +109,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ## 🐛 Known Issues
 
-See the [Issues](https://github.com/vuelto-org/nando/issues) page for current bugs and feature requests.
+See the [Issues](https://codeberg.org/dimkauzh/nando/issues) page for current bugs and feature requests.
 
 ## 📋 Roadmap
 
